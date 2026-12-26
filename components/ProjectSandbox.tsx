@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 export function ProjectSandbox({ sandboxKey }: { sandboxKey: ProjectSandboxKey }) {
   if (sandboxKey === "copo") return <CopoSandbox />;
-  if (sandboxKey === "logic-looper") return <LogicLooperSandbox />;
   return <DiseaseSandbox />;
 }
 
@@ -112,91 +111,6 @@ function CopoSandbox() {
   );
 }
 
-const initialMatrix = [
-  [1, 0, 3, 4],
-  [3, 4, 0, 2],
-  [2, 1, 4, 0],
-  [0, 3, 2, 1],
-];
-
-const solutionMatrix = [
-  [1, 2, 3, 4],
-  [3, 4, 1, 2],
-  [2, 1, 4, 3],
-  [4, 3, 2, 1],
-];
-
-function LogicLooperSandbox() {
-  const [grid, setGrid] = useState<number[][]>(initialMatrix.map((r) => [...r]));
-
-  const cycleCell = (r: number, c: number) => {
-    if (initialMatrix[r][c] !== 0) return;
-    setGrid((prev) =>
-      prev.map((row, ri) =>
-        row.map((val, ci) => (ri === r && ci === c ? (val % 4) + 1 : val))
-      )
-    );
-  };
-
-  const solved = grid.every((row, r) =>
-    row.every((val, c) => val === solutionMatrix[r][c])
-  );
-
-  return (
-    <div className="flex h-full w-full flex-col items-center justify-between bg-[#090d10] p-4 text-neutral-100 sm:p-5">
-      <div className="flex w-full items-center justify-between border-b border-white/10 pb-2">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
-            4×4 Number Matrix · Seeded Engine
-          </p>
-          <p className="text-xs font-semibold text-white">
-            Tap empty cells to solve today&apos;s matrix
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setGrid(initialMatrix.map((r) => [...r]))}
-          className="rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-neutral-300 hover:bg-white/10"
-        >
-          Reset
-        </button>
-      </div>
-
-      <div className="my-2 grid grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
-        {grid.map((row, r) =>
-          row.map((val, c) => {
-            const fixed = initialMatrix[r][c] !== 0;
-            return (
-              <button
-                key={`${r}-${c}`}
-                type="button"
-                onClick={() => cycleCell(r, c)}
-                disabled={fixed}
-                className={cn(
-                  "flex size-9 items-center justify-center rounded-md border font-mono text-sm font-semibold transition-all sm:size-10",
-                  fixed
-                    ? "border-white/10 bg-white/10 text-neutral-200 cursor-default"
-                    : val === solutionMatrix[r][c]
-                    ? "border-emerald-500/60 bg-emerald-500/20 text-emerald-300"
-                    : "border-white/15 bg-black/40 text-white hover:border-emerald-400/60"
-                )}
-              >
-                {val === 0 ? "·" : val}
-              </button>
-            );
-          })
-        )}
-      </div>
-
-      <p className="font-mono text-[11px] text-neutral-400">
-        {solved
-          ? "Puzzle solved — 100% row, column & 2×2 box match!"
-          : "Rule: Fill digits 1–4 without repeats in rows, columns, or 2×2 boxes"}
-      </p>
-    </div>
-  );
-}
-
 const symptomPresets = [
   {
     label: "Rash + Itching",
@@ -227,7 +141,7 @@ function DiseaseSandbox() {
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-wider text-sky-400">
-            Flask + RandomForestClassifier (100 trees)
+            Flask + Scikit-learn RandomForestClassifier (85%+ Accuracy)
           </p>
           <p className="text-xs font-semibold text-white">
             133 Severity-Weighted Symptoms → 41 Disease Classes

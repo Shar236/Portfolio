@@ -25,6 +25,7 @@ import {
 import { projects } from "@/data/projects";
 import { designs } from "@/data/designs";
 import { componentItems } from "@/data/components";
+import { experienceEntries } from "@/data/experience";
 import { profile } from "@/data/profile";
 
 export function CommandPalette() {
@@ -178,7 +179,7 @@ export function CommandPalette() {
                 <CommandItem
                   icon={Briefcase}
                   label="Go to Experience"
-                  hint="4 roles"
+                  hint={`${experienceEntries.length} roles`}
                   onSelect={() => navigateToSection("experience")}
                 />
                 <CommandItem

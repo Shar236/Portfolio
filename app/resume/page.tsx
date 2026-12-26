@@ -4,14 +4,42 @@ import { ArrowLeft, Download, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { stackCategories } from "@/data/stack";
 import { experienceEntries } from "@/data/experience";
-import { projects } from "@/data/projects";
 import { DiagonalHatch } from "@/components/DiagonalHatch";
 
 export const metadata: Metadata = {
   title: "Resume — Sharvan Kumar",
   description:
-    "Full Stack Developer resume for Sharvan Kumar — B.Tech CSE, internships, selected projects, and technical stack.",
+    "Software Development Engineer Intern & Full-Stack Developer resume for Sharvan Kumar — B.Tech CSE, internships, selected projects, and technical stack.",
 };
+
+const resumeProjects = [
+  {
+    title: "Apex Vouchers — Exam-Voucher E-Commerce Platform",
+    meta: "MERN",
+    linkLabel: "apexvouchers.com",
+    href: "https://apexvouchers.com/",
+    bullets: [
+      "Leading a custom MERN rebuild of a WordPress/WooCommerce store selling PTE, IELTS, TOEFL, GRE and other vouchers.",
+      "Building an admin dashboard (inventory, orders, customers, CMS, SEO, campaigns) and improving technical SEO.",
+    ],
+  },
+  {
+    title: "Jane-Trade — Blockchain Invoice Financing",
+    linkLabel: "jane-trade.vercel.app",
+    href: "https://jane-trade.vercel.app/",
+    bullets: [
+      "Built secure REST APIs for invoices, authentication and transactions with blockchain-based invoice verification.",
+    ],
+  },
+  {
+    title: "NFT Exchange Marketplace — 1st Place, Hack-the-Block",
+    linkLabel: "github.com/Shar236/ChainVerseNexus",
+    href: "https://github.com/Shar236/ChainVerseNexus",
+    bullets: [
+      "Built minting, buying and selling of digital assets with wallet authentication and smart contracts.",
+    ],
+  },
+];
 
 export default function ResumePage() {
   return (
@@ -46,7 +74,7 @@ export default function ResumePage() {
             {profile.name}
           </h1>
           <p className="text-base text-muted-foreground">
-            {profile.title} · {profile.location}
+            {profile.title}
           </p>
           <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1 font-mono text-xs text-muted-foreground">
             <a
@@ -55,14 +83,8 @@ export default function ResumePage() {
             >
               {profile.email}
             </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground"
-            >
-              github.com/Shar236
-            </a>
+            <span>{profile.phone}</span>
+            <span>{profile.location}</span>
             <a
               href={profile.linkedin}
               target="_blank"
@@ -70,6 +92,14 @@ export default function ResumePage() {
               className="transition-colors hover:text-foreground"
             >
               linkedin.com/in/sharvankumar236
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-foreground"
+            >
+              github.com/Shar236
             </a>
             <a
               href={profile.leetcode}
@@ -82,38 +112,30 @@ export default function ResumePage() {
           </div>
         </header>
 
-        {/* Summary */}
+        {/* Professional Summary */}
         <section className="space-y-2.5">
           <h2 className="border-y border-line py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Summary
+            Professional Summary
           </h2>
           <p className="text-[15px] leading-relaxed text-muted-foreground/95">
             {profile.resumeSummary}
           </p>
         </section>
 
-        {/* Education */}
+        {/* Technical Skills */}
         <section className="space-y-2.5">
           <h2 className="border-y border-line py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Education
+            Technical Skills
           </h2>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h3 className="font-semibold text-foreground">
-                {profile.education.degree}
-              </h3>
-              <p className="text-muted-foreground">
-                {profile.education.institution} · {profile.education.location}
+          <div className="space-y-1.5 text-muted-foreground">
+            {stackCategories.map((cat) => (
+              <p key={cat.index}>
+                <span className="font-medium text-foreground">
+                  {cat.category}:
+                </span>{" "}
+                {cat.items.map((i) => i.name).join(", ")}
               </p>
-              {profile.education.sgpa && (
-                <p className="font-mono text-xs text-muted-foreground">
-                  SGPA: {profile.education.sgpa}
-                </p>
-              )}
-            </div>
-            <span className="font-mono text-xs text-muted-foreground">
-              {profile.education.period}
-            </span>
+            ))}
           </div>
         </section>
 
@@ -129,7 +151,7 @@ export default function ResumePage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <h3 className="font-semibold text-foreground">
-                        {role.title} — {entry.company}
+                        {role.title} | {entry.company}
                       </h3>
                       {entry.location && (
                         <p className="font-mono text-xs text-muted-foreground">
@@ -139,7 +161,6 @@ export default function ResumePage() {
                     </div>
                     <span className="font-mono text-xs text-muted-foreground">
                       {role.period}
-                      {role.duration ? ` (${role.duration})` : ""}
                     </span>
                   </div>
 
@@ -160,63 +181,76 @@ export default function ResumePage() {
           </div>
         </section>
 
-        {/* Selected Projects */}
+        {/* Projects */}
         <section className="space-y-3">
           <h2 className="border-y border-line py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Selected Projects
+            Projects
           </h2>
-          <div className="space-y-3.5">
-            {projects.slice(0, 6).map((p) => (
-              <div key={p.id} className="space-y-1">
+          <div className="space-y-4">
+            {resumeProjects.map((p) => (
+              <div key={p.title} className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-baseline gap-2">
                     <h3 className="font-semibold text-foreground">{p.title}</h3>
-                    <span className="font-mono text-[11px] text-muted-foreground">
-                      ({p.technologies.slice(0, 4).join(" · ")})
-                    </span>
+                    {p.meta && (
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        | {p.meta}
+                      </span>
+                    )}
                   </div>
-                  {(p.liveUrl || p.repoUrl) && (
-                    <a
-                      href={p.liveUrl || p.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-mono text-xs text-muted-foreground hover:text-foreground"
-                    >
-                      <span>{p.liveUrl ? "Live" : "GitHub"}</span>
-                      <ArrowUpRight className="size-3" />
-                    </a>
-                  )}
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-0.5 font-mono text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    <span>{p.linkLabel}</span>
+                    <ArrowUpRight className="size-3" />
+                  </a>
                 </div>
-                <p className="text-muted-foreground/95">{p.description}</p>
+                <ul className="space-y-1 text-muted-foreground/95">
+                  {p.bullets.map((b, bi) => (
+                    <li key={bi} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 size-1 shrink-0 bg-muted-foreground/60"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Skills */}
+        {/* Education */}
         <section className="space-y-2.5">
           <h2 className="border-y border-line py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Technical Skills
+            Education
           </h2>
-          <div className="space-y-1.5 text-muted-foreground">
-            {stackCategories.map((cat) => (
-              <p key={cat.index}>
-                <span className="font-medium text-foreground">
-                  {cat.category}:
-                </span>{" "}
-                {cat.items.map((i) => i.name).join(", ")}
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 className="font-semibold text-foreground">
+                {profile.education.degree}
+              </h3>
+              <p className="text-muted-foreground">
+                {profile.education.institution} · SGPA: {profile.education.sgpa}
               </p>
-            ))}
+            </div>
+            <span className="font-mono text-xs text-muted-foreground">
+              {profile.education.period}
+            </span>
           </div>
         </section>
 
-        {/* Achievements */}
+        {/* Achievements & Leadership */}
         <section className="space-y-2">
           <h2 className="border-y border-line py-1.5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Achievements
+            Achievements &amp; Leadership
           </h2>
           <ul className="space-y-1 text-muted-foreground/95">
-            {profile.achievements.map((a) => (
+            {profile.achievements.slice(0, 2).map((a) => (
               <li key={a} className="flex items-start gap-2">
                 <span
                   aria-hidden="true"

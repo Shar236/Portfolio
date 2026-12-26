@@ -1,4 +1,4 @@
-export type ProjectSandboxKey = "copo" | "logic-looper" | "disease";
+export type ProjectSandboxKey = "copo" | "disease";
 
 export interface ProjectItem {
   id: string;
@@ -25,16 +25,16 @@ export const projects: ProjectItem[] = [
     title: "Apex Vouchers",
     year: "2026",
     category: "Ecommerce & Fintech",
-    shortTag: "Pearson Partner Voucher Platform",
+    shortTag: "Exam-Voucher E-Commerce Platform",
     description:
-      "Custom rebuild of a WordPress/WooCommerce exam voucher platform with an admin dashboard for inventory, orders, customers, content and campaigns. Serves B2B2C and B2C customers across India with vouchers for PTE, IELTS, TOEFL, GRE, Duolingo and OET, supported by on-page and technical SEO.",
+      "Leading a custom MERN rebuild of a WordPress/WooCommerce exam-voucher store selling PTE, IELTS, TOEFL, GRE, and other vouchers. Building an admin dashboard for inventory, orders, customers, CMS, SEO, and campaigns while improving technical SEO.",
     technologies: [
-      "Next.js 14",
+      "MongoDB",
+      "Express.js",
       "React",
-      "Tailwind CSS",
       "Node.js",
-      "Razorpay",
-      "Automated Dispatch API",
+      "Next.js",
+      "Tailwind CSS",
     ],
     screenshot: "/images/projects/apex-vouchers.webp",
     logo: "/images/brands/apex-vouchers.png",
@@ -50,7 +50,7 @@ export const projects: ProjectItem[] = [
     category: "OBE Analytics · Internship",
     shortTag: "Academic Outcome Analytics",
     description:
-      "Full-stack Outcome-Based Education (OBE) platform built for institutional NBA/NAAC accreditation workflows. Supports up to 30 dynamic Course Outcomes, role-based access control, CO-PO/PSO articulation matrices, question-wise & direct CO marks entry, Recharts analytics, and ExcelJS formula exports. Presented to CT University's Vice Chancellor.",
+      "Full-stack Outcome-Based Education (OBE) assessment platform built with React, Express.js, MySQL, and JWT authentication. Delivered the workflow from question-paper creation to evaluation and automated result generation, replacing paper-based processes university-wide; presented to CT University's Vice Chancellor.",
     technologies: [
       "React 19",
       "Express 5",
@@ -115,36 +115,13 @@ export const projects: ProjectItem[] = [
     defaultOpen: false,
   },
   {
-    id: "logic-looper",
-    title: "Logic Looper",
-    year: "2026",
-    category: "Daily Puzzle Engine",
-    shortTag: "Seeded 365-Day Logic Game",
-    description:
-      "Daily logic puzzle application engineered for 365-day engagement with minimal server dependency. Uses deterministic date-seeded generation to deliver rotating 4x4 Number Matrix and Sequence Solver puzzles, storing streaks, timers, and activity heatmaps offline via IndexedDB and Redux Toolkit.",
-    technologies: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Redux Toolkit",
-      "Framer Motion",
-      "IndexedDB",
-      "Tailwind CSS 4",
-    ],
-    monogram: "LL",
-    accentColor: "#00a544",
-    repoUrl: "https://github.com/Shar236/Daily-Puzzle-Logic-Game",
-    sandboxKey: "logic-looper",
-    defaultOpen: false,
-  },
-  {
     id: "disease-prediction",
     title: "Disease Prediction",
     year: "2025",
     category: "Machine Learning · Flask API",
     shortTag: "Symptom Classifier Engine",
     description:
-      "Symptom-based disease prediction engine built during the Solitaire Infosys AI/ML internship. Trains a 100-estimator Scikit-learn RandomForestClassifier over 133 severity-weighted symptoms covering 41 conditions, paired with Pandas preprocessing, LabelEncoder serialization, and a Flask REST API returning descriptions and precautions.",
+      "Symptom-based disease prediction engine built during the Solitaire Infosys AI/ML internship. Cleaned 10,000+ records with Pandas and NumPy, built feature pipelines, and trained Scikit-learn classification models reaching 85%+ accuracy, served via a Flask REST API.",
     technologies: ["Python", "Flask", "Scikit-learn", "Pandas", "NumPy"],
     monogram: "DP",
     accentColor: "#3B82F6",
@@ -179,9 +156,9 @@ export const projects: ProjectItem[] = [
     title: "Jane Trade",
     year: "2026",
     category: "Fintech · Web3",
-    shortTag: "MSME Invoice Liquidity",
+    shortTag: "Blockchain Invoice Financing",
     description:
-      "MSME invoice financing platform designed to give businesses faster access to working capital through verified digital invoices. Includes REST APIs for invoices, authentication and transactions, with blockchain-based invoice verification.",
+      "MSME invoice financing platform built with secure REST APIs for invoices, authentication, and transactions alongside blockchain-based invoice verification.",
     technologies: ["React", "Node.js", "REST APIs", "Web3", "Tailwind CSS"],
     screenshot: "/images/projects/jane-trade-card.jpg",
     monogram: "JT",
@@ -194,9 +171,9 @@ export const projects: ProjectItem[] = [
     title: "NFT Exchange Marketplace",
     year: "2026",
     category: "Blockchain Marketplace",
-    shortTag: "NFT Minting and Exchange",
+    shortTag: "1st Place · Hack-the-Block",
     description:
-      "NFT marketplace built with wallet authentication and smart contracts for minting, buying and selling digital assets. Won 1st place among 50+ competing teams at Hack-the-Block.",
+      "Decentralized NFT marketplace enabling minting, buying, and selling of digital assets with wallet authentication and smart contracts. Won 1st place among 50+ competing teams at Hack-the-Block.",
     technologies: ["React", "Smart Contracts", "Web3", "Blockchain"],
     monogram: "NFT",
     accentColor: "#8B5CF6",

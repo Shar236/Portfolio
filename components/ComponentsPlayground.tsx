@@ -9,6 +9,7 @@ import {
   TrendingUp,
   CheckCircle2,
   AlertTriangle,
+  FolderOpen,
 } from "lucide-react";
 import { componentItems } from "@/data/components";
 import { DiagonalHatch } from "@/components/DiagonalHatch";
@@ -38,8 +39,8 @@ export function ComponentsPlayground() {
         </div>
         <p className="mt-1.5 text-[15px] leading-[1.6] text-muted-foreground">
           Interactive UI primitives extracted from my shipped repositories
-          (CO-PO Attainment Calculator, Logic Looper, Passion Maths Study) and
-          this portfolio&apos;s interface system.
+          (CO-PO Attainment Calculator, Passion Maths Study) and this
+          portfolio&apos;s interface system.
         </p>
       </section>
 
@@ -102,7 +103,7 @@ export function ComponentsPlayground() {
 function PlaygroundDemo({ id }: { id: string }) {
   const [tone, setTone] = useState<"default" | "success" | "warning">("success");
   const [activePill, setActivePill] = useState<"Home" | "Projects" | "Resume">("Projects");
-  const [matrixVal, setMatrixVal] = useState(2);
+  const [emptyResetCount, setEmptyResetCount] = useState(0);
   const [lang, setLang] = useState<"en" | "hi">("en");
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmedCount, setConfirmedCount] = useState(0);
@@ -233,19 +234,27 @@ function PlaygroundDemo({ id }: { id: string }) {
         </button>
       );
 
-    case "puzzle-matrix":
+    case "empty-state":
       return (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-line px-5 py-8 text-center">
+          <div className="flex size-10 items-center justify-center rounded-full border border-line bg-muted text-muted-foreground">
+            <FolderOpen className="size-4" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-foreground">
+              No Course Outcomes Mapped
+            </p>
+            <p className="max-w-xs text-xs text-muted-foreground">
+              Add CO1–CO6 definitions to start tracking PO articulation and attainment scores.
+            </p>
+          </div>
           <button
             type="button"
-            onClick={() => setMatrixVal((v) => (v % 4) + 1)}
-            className="flex size-12 items-center justify-center rounded-lg border border-emerald-500/50 bg-emerald-500/15 font-mono text-lg font-bold text-emerald-400 transition-transform active:scale-95"
+            onClick={() => setEmptyResetCount((c) => c + 1)}
+            className="rounded-md border border-line bg-muted px-3 py-1 font-mono text-[11px] text-foreground transition-colors hover:bg-muted/80"
           >
-            {matrixVal}
+            {emptyResetCount > 0 ? `Initialized (${emptyResetCount})` : "Add Course Outcome"}
           </button>
-          <span className="font-mono text-xs text-muted-foreground">
-            Click cell to cycle digit (1–4) from NumberMatrixBoard.tsx
-          </span>
         </div>
       );
 

@@ -10,7 +10,7 @@ export interface ComponentShowcaseItem {
     | "spotlight"
     | "notch-nav"
     | "shimmer"
-    | "matrix"
+    | "empty-state"
     | "question"
     | "dialog"
     | "theme";
@@ -63,13 +63,13 @@ export const componentItems: ComponentShowcaseItem[] = [
     iconKey: "shimmer",
   },
   {
-    id: "puzzle-matrix",
-    name: "Puzzle Matrix Cell",
-    source: "Logic Looper",
+    id: "empty-state",
+    name: "Empty State",
+    source: "CO-PO Attainment Calculator",
     summary:
-      "Interactive 4x4 seeded Sudoku grid cell with selection highlight and conflict validation.",
+      "Dashed architectural placeholder block with circular icon frame, helper copy, and recovery action.",
     hasDot: true,
-    iconKey: "matrix",
+    iconKey: "empty-state",
   },
   {
     id: "question-card",

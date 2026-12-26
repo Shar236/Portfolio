@@ -12,8 +12,9 @@ export const profile = {
   brand: "Sharvan.",
   name: "Sharvan Kumar",
   shortName: "Sharvan",
-  title: "Full-Stack AI Engineer | Forward Deployed Engineer",
+  title: "Software Development Engineer Intern | Full-Stack Developer",
   location: "India",
+  phone: "+91 7973574376",
   greeting: "Hey, I'm",
   tagline: "Building web applications, SaaS products & digital experiences.",
   cyclingTaglines: [
@@ -31,23 +32,21 @@ export const profile = {
   x: "https://twitter.com/sharvan_7x",
   xHandle: "@sharvan_7x",
   education: {
-    degree: "B.Tech in Computer Science & Engineering",
-    institution: "CT University",
-    location: "Ludhiana",
+    degree: "B.Tech, Computer Science Engineering",
+    institution: "CT University, Ludhiana",
+    location: "Punjab, India",
     period: "2023 – 2027",
     sgpa: "8.5/10",
   },
-  availability: "Open to collaboration and engineering roles",
-  photo: "/images/pic 2.webp",
+  availability: "Open to SWE internships & full-stack roles",
+  photo: "/images/pic2.webp",
   resumePdf: "/resume/Sharvan_Kumar_Resume.pdf",
   resumeSummary:
-    "Full-stack developer building web applications with React, Next.js, Node.js and TypeScript, with applied machine learning experience in Python. Founder of Dottangel, a web agency delivering paid client projects and owning work from requirements to deployment. Built a university assessment platform presented to the Vice Chancellor.",
+    "Final-year B.Tech CSE student and full-stack developer building web applications with React.js, Next.js, TypeScript, Node.js and Express.js. Experienced with REST APIs, SQL/NoSQL databases and data pipelines; won 1st place among 50+ teams at a hackathon.",
   achievements: [
-    "1st Place Winner — Hack-the-Block Hackathon (ICP)",
-    "Top 5 Finalist — IN University Hackathon",
-    "Participated in 4+ national 24-hour hackathons",
-    "NCC Certificate holder",
-    "Presented CO-PO Attainment Calculator to CT University Vice Chancellor",
+    "1st Place, Hack-the-Block (50+ teams); Top 5 Finalist, IN University Hackathon; 4+ national 24-hour hackathons.",
+    "Active in ICP Hub and Tech Verse Club; NCC Certificate holder.",
+    "Presented the university-wide CO-PO Attainment Calculator to CT University's Vice Chancellor.",
   ],
 };
 

@@ -91,13 +91,12 @@ function ComponentGlyph({
           <path d="M6.5 4.5 4.5 11.5M9.5 4.5l-2 7" strokeLinecap="round" />
         </svg>
       );
-    case "matrix":
+    case "empty-state":
       return (
         <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.4">
-          <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
-          <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
-          <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
-          <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
+          <rect x="2.5" y="3" width="11" height="10" rx="2" strokeDasharray="2 1.5" />
+          <circle cx="8" cy="7" r="1.5" />
+          <path d="M5.5 10.5h5" strokeLinecap="round" />
         </svg>
       );
     case "question":

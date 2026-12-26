@@ -32,7 +32,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "role"> {
   const q = query.toLowerCase();
   if (q.includes("project") || q.includes("work") || q.includes("build")) {
     return {
-      text: "I've shipped Apex Vouchers, CO-PO Attainment Calculator, G3B Education, Passion Maths Study, Logic Looper, Disease Prediction, Techverse CT University, and Jane Trade.",
+      text: "I've shipped Apex Vouchers, CO-PO Attainment Calculator, G3B Education, Passion Maths Study, Disease Prediction, Techverse CT University, Jane Trade, and NFT Exchange Marketplace.",
       chips: [
         { label: "View Projects", href: "#projects" },
         { label: "GitHub", href: profile.github, external: true },
@@ -41,7 +41,7 @@ function getBotReply(query: string): Omit<ChatMessage, "id" | "role"> {
   }
   if (q.includes("intern") || q.includes("exp") || q.includes("job") || q.includes("company")) {
     return {
-      text: "I'm the founder of Dottangel and have worked as an SDE Intern at Blue Stock Fintech, Software Development Intern at CT University, and AI/ML Intern at Solitaire Infosys.",
+      text: "I've interned as Software Development Intern at CT University, SDE Intern at Blue Stock Fintech, and AI & Machine Learning Intern at Solitaire Infosys.",
       chips: [
         { label: "Experience", href: "#experience" },
         { label: "Resume", href: "/resume" },

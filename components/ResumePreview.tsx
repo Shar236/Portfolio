@@ -38,6 +38,7 @@ export function ResumePreview() {
             >
               {profile.email}
             </a>
+            <span>{profile.phone}</span>
             <a
               href={profile.github}
               target="_blank"
